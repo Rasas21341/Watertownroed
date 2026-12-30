@@ -19,33 +19,65 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 4rem;
-            background: linear-gradient(90deg, #0ea5e9, #10b981);
+            height: 2.25rem;
+            background: #0b2d5c;
             z-index: 50;
         }
-        .top-bar {
+        header::after {
+            content: "";
             position: absolute;
-            top: 1rem;
-            right: 1rem;
+            top: 0;
+            right: 0;
+            width: 0.25rem;
+            height: 100%;
+            background: #ffffff;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 35% 100%);
+        }
+        .top-bar {
+            position: fixed;
+            top: 0;
+            right: 2.25rem;
+            height: 2.25rem;
             z-index: 60;
             display: flex;
-            gap: 0.75rem;
+            align-items: center;
+            gap: 1.25rem;
         }
         .btn-teachers,
         .btn-careers {
             display: inline-block;
-            background: #ffffff;
-            color: #0f172a;
-            padding: 0.625rem 1.25rem;
+            color: #ffffff;
+            padding: 0;
             font-size: 0.875rem;
-            font-weight: 600;
+            font-weight: 500;
             text-decoration: none;
-            transition: background 0.2s ease, box-shadow 0.2s ease;
+            transition: color 0.2s ease;
         }
         .btn-teachers:hover,
         .btn-careers:hover {
-            background: #ffffff;
-            box-shadow: 0 0 16px rgba(255, 255, 255, 0.6);
+            color: #c7d8ed;
+        }
+        .school-title {
+            position: absolute;
+            top: 5.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0;
+            z-index: 60;
+        }
+        .school-subtitle {
+            position: absolute;
+            top: 8rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.125rem;
+            font-weight: 500;
+            color: #64748b;
+            margin: 0;
+            z-index: 60;
         }
         .card {
             text-align: center;
@@ -74,9 +106,11 @@
 <body>
     <header></header>
     <div class="top-bar">
-        <a href="#" class="btn-teachers">Teachers Portal</a>
-        <a href="#" class="btn-careers">Careers</a>
+        <a href="#" class="btn-teachers">Student Portal</a>
+        <a href="#" class="btn-careers">Staff Portal</a>
     </div>
+    <h2 class="school-title">Watertown Public Schools</h2>
+    <h3 class="school-subtitle">Home of the Wales</h3>
     <div class="card">
         <h1>Come Soon</h1>
         <p>We are working on the website</p>
