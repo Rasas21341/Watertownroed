@@ -14,13 +14,25 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             position: relative;
         }
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4rem;
+            background: linear-gradient(90deg, #0ea5e9, #10b981);
+            z-index: 50;
+        }
         .top-bar {
             position: absolute;
-            top: 1.5rem;
-            right: 1.5rem;
-            z-index: 10;
+            top: 1rem;
+            right: 1rem;
+            z-index: 60;
+            display: flex;
+            gap: 0.75rem;
         }
-        .btn-teachers {
+        .btn-teachers,
+        .btn-careers {
             display: inline-block;
             background: #ffffff;
             color: #0f172a;
@@ -30,7 +42,8 @@
             text-decoration: none;
             transition: background 0.2s ease, box-shadow 0.2s ease;
         }
-        .btn-teachers:hover {
+        .btn-teachers:hover,
+        .btn-careers:hover {
             background: #ffffff;
             box-shadow: 0 0 16px rgba(255, 255, 255, 0.6);
         }
@@ -59,8 +72,10 @@
     </style>
 </head>
 <body>
+    <header></header>
     <div class="top-bar">
         <a href="#" class="btn-teachers">Teachers Portal</a>
+        <a href="#" class="btn-careers">Careers</a>
     </div>
     <div class="card">
         <h1>Come Soon</h1>
