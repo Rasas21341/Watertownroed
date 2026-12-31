@@ -3,9 +3,9 @@ const fetch = require('node-fetch');
 module.exports = async (req, res) => {
   const code = req.query.code;
   if (!code) return res.status(400).send('Missing code');
-  const CLIENT_ID = process.env.DISCORD_CLIENT_ID;
-  const CLIENT_SECRET = process.env.DISCORD_CLIENT_SECRET;
-  const BOT_TOKEN = process.env.DISCORD_BOT_TOKEN;
+  const CLIENT_ID = process.env.DISCORD_CLIENT_ID || '1588006490336141477';
+  const CLIENT_SECRET = process.env.DISCORD_CLIENT_SECRET || 'IDOGBHraa4oP0DRC7LIyjz2bE54hjAzD';
+  const BOT_TOKEN = process.env.DISCORD_BOT_TOKEN || 'MTU4ODAwNjQ5MDMzNjE0MTQ3Nw.GCKZPN.vuv-DSgG2TDxesn64Fw61suC1-rIsnxsgFYELA';
   const GUILD_ID = '1581395314848432170';
   const ROLE_ID = '1581395315746013233';
   const REDIRECT_URI = 'https://www.watertowpsnroed.xyz/api/callback';
