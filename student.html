@@ -20,9 +20,7 @@
         .main { flex: 1; padding: 2rem; min-width: 0; }
         h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.25rem; }
         .subtitle { color: #64748b; margin-bottom: 2rem; font-size: 1rem; }
-        .grade-box { background: #f1f5f9; border: 1px solid #d9dde3; border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 2rem; display: inline-block; }
-        .grade-box label { font-weight: 600; margin-right: 1rem; color: #0b2d5c; }
-        select#grade { padding: 0.5rem 1rem; font-size: 1rem; border: 1px solid #cbd5e1; border-radius: 0.5rem; background: #fff; cursor: pointer; }
+
         h2 { font-size: 1.25rem; font-weight: 700; margin: 2rem 0 1rem; display: flex; align-items: center; gap: 0.5rem; color: #0b2d5c; }
         .courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
         .course { background: #fff; border: 1px solid #d9dde3; border-radius: 0.6rem; padding: 1.25rem; box-shadow: 0 1px 3px rgba(15,23,42,0.1); }
@@ -30,8 +28,6 @@
         .course .name { font-weight: 700; font-size: 1rem; color: #0f172a; }
         .course .cap { color: #ef4444; font-weight: 700; margin-top: 0.5rem; font-size: 0.85rem; }
         .empty { color: #94a3b8; text-align: center; padding: 3rem; }
-        .btn-save { background: #0b2d5c; color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 0.5rem; font-weight: 600; cursor: pointer; margin-top: 1rem; }
-        .btn-save:hover { background: #153e77; }
         @media (max-width: 700px) {
             body { display: block; }
             .sidebar { width: 100%; height: auto; position: static; border-right: 0; border-bottom: 1px solid #e3e6ea; }
@@ -50,7 +46,7 @@
             </a>
             <button class="sidebar-item active" type="button" aria-current="page">
                 <span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 8.5 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6 10.5v5c2.8 2.2 8.2 2.2 11 0v-5"/><path d="M21.5 8.5v6"/></svg></span>
-                <span class="sidebar-label">Classroom</span>
+                <span class="sidebar-label">Classes</span>
             </button>
             <button class="sidebar-item" type="button">
                 <span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3.5 20v-2.2c0-3 2.2-5.3 5.5-5.3s5.5 2.3 5.5 5.3V20"/><path d="M16 10.5c2.2 0 4-1.5 4-3.5s-1.8-3.5-4-3.5"/><path d="M16.5 13c2.5.4 4 2.3 4 4.7V20"/></svg></span>
@@ -79,30 +75,10 @@
         <h1>Student Portal</h1>
         <div class="subtitle">Watertown Public Schools — My Classes</div>
 
-        <div class="grade-box">
-            <label for="grade">My Grade Level:</label>
-            <select id="grade">
-                <option value="">Select a grade</option>
-                <option value="1">1st Grade</option>
-                <option value="2">2nd Grade</option>
-                <option value="3">3rd Grade</option>
-                <option value="4">4th Grade</option>
-                <option value="5">5th Grade</option>
-                <option value="6">6th Grade</option>
-                <option value="7">7th Grade</option>
-                <option value="8">8th Grade</option>
-                <option value="9">9th Grade</option>
-                <option value="10">10th Grade</option>
-                <option value="11">11th Grade</option>
-                <option value="12">12th Grade</option>
-            </select>
-            <button class="btn-save" onclick="saveGrade()">Assign Grade &amp; Classes</button>
-        </div>
-
         <h2>My Classes</h2>
         <div id="classes" class="courses"></div>
 
-        <div id="empty" class="empty" style="display:none;">Select your grade level above to see your assigned classes.</div>
+        <div id="empty" class="empty" style="display:none;">No classes assigned yet.</div>
     </div>
 
     <script>
