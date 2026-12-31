@@ -53,26 +53,6 @@
             <div id="attendance-empty" class="empty">No attendance events to show.</div>
         </div>
     </div>
-    <div class="main">
-        <h1>Student Portal</h1>
-        <div class="subtitle">Watertown Public Schools — My Classes</div>
-
-        <h2 id="classes-header">My Classes</h2>
-        <div id="classes" class="courses"></div>
-
-        <div id="empty" class="empty" style="display:none;">No classes assigned yet.</div>
-
-        <h2 id="attendance-header" style="display:none;">Current Records</h2>
-        <div id="attendance-section" style="display:none;">
-            <div class="attendance-types">
-                <button class="attendance-btn">Absent <span class="att-count">0</span></button>
-                <button class="attendance-btn">Tardy <span class="att-count">0</span></button>
-                <button class="attendance-btn">Early Dismissal <span class="att-count">0</span></button>
-                <button class="attendance-btn">Other <span class="att-count">0</span></button>
-            </div>
-            <div id="attendance-empty" class="empty">No attendance events to show.</div>
-        </div>
-    </div>
 
     <script>
         const CLASSES = [
@@ -90,40 +70,29 @@
 
         renderClasses();
 
-        function toggleAttendance(btn) {
+        function showClasses(btn) {
             const section = document.getElementById('attendance-section');
             const header = document.getElementById('attendance-header');
             const classesSection = document.getElementById('classes');
             const classesHeader = document.getElementById('classes-header');
-            const classesBtn = document.querySelector('.sidebar-item.active');
-            if (section.style.display === 'none') {
-                section.style.display = 'block';
-                header.style.display = 'block';
-                classesSection.style.display = 'none';
-                classesHeader.style.display = 'none';
-                classesBtn.classList.remove('active');
-                btn.classList.add('active');
-            } else {
-                section.style.display = 'none';
-                header.style.display = 'none';
-                classesSection.style.display = 'grid';
-                classesHeader.style.display = 'block';
-                btn.classList.remove('active');
-                classesBtn.classList.add('active');
-            }
-        }
-
-        function toggleClasses(btn) {
-            const section = document.getElementById('attendance-section');
-            const header = document.getElementById('attendance-header');
-            const classesSection = document.getElementById('classes');
-            const classesHeader = document.getElementById('classes-header');
-            const attBtn = document.querySelector('.sidebar-item.active');
             section.style.display = 'none';
             header.style.display = 'none';
             classesSection.style.display = 'grid';
             classesHeader.style.display = 'block';
-            attBtn.classList.remove('active');
+            document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function showAttendance(btn) {
+            const section = document.getElementById('attendance-section');
+            const header = document.getElementById('attendance-header');
+            const classesSection = document.getElementById('classes');
+            const classesHeader = document.getElementById('classes-header');
+            section.style.display = 'block';
+            header.style.display = 'block';
+            classesSection.style.display = 'none';
+            classesHeader.style.display = 'none';
+            document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
         }
 
