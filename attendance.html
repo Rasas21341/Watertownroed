@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - Watertown Public Schools</title>
+    <style>
+        body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #ffffff; color: #0f172a; display: flex; min-height: 100vh; }
+        .sidebar { width: 290px; background: #ffffff; border-right: 1px solid #e3e6ea; flex-shrink: 0; position: sticky; top: 0; height: 100vh; box-sizing: border-box; }
+        .sidebar-nav { display: flex; flex-direction: column; padding: 0; }
+        .sidebar-item { width: 100%; height: 48px; padding: 0 12px; border: 0; border-bottom: 1px solid #e5e7eb; background: #ffffff; color: #3f4a56; cursor: pointer; font: inherit; font-size: 15px; font-weight: 400; display: flex; align-items: center; gap: 12px; text-align: left; text-decoration: none; box-sizing: border-box; transition: background 0.15s ease, color 0.15s ease; }
+        .sidebar-item:hover { background: #f7f9fb; color: #1f2937; }
+        .sidebar-item.active { background: #edf6ff; color: #0756b7; }
+        .sidebar-item.active .sidebar-icon { color: #0872df; }
+        .sidebar-icon { width: 20px; height: 20px; flex: 0 0 20px; color: #596774; display: flex; align-items: center; justify-content: center; }
+        .sidebar-icon svg { width: 20px; height: 20px; display: block; }
+        .sidebar-label { flex: 1; white-space: nowrap; }
+        .sidebar-chevron { width: 16px; height: 16px; color: #596774; flex: 0 0 16px; }
+        .sidebar-chevron svg { width: 16px; height: 16px; display: block; }
+        .main { flex: 1; padding: 2rem; min-width: 0; }
+        h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.25rem; }
+        .subtitle { color: #64748b; margin-bottom: 2rem; font-size: 1rem; }
+        h2 { font-size: 1.25rem; font-weight: 700; margin: 2rem 0 1rem; display: flex; align-items: center; gap: 0.5rem; color: #0b2d5c; }
+        .empty { color: #94a3b8; text-align: center; padding: 3rem; }
+        .attendance-types { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .attendance-btn { padding: 0.5rem 1rem; border: 1px solid #d9dde3; border-radius: 0.5rem; background: #fff; color: #0f172a; font-size: 0.9rem; cursor: pointer; }
+        .attendance-btn:hover { background: #f7f9fb; border-color: #0b2d5c; }
+        @media (max-width: 700px) {
+            body { display: block; }
+            .sidebar { width: 100%; height: auto; position: static; border-right: 0; border-bottom: 1px solid #e3e6ea; }
+            .sidebar-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sidebar-item { border-right: 1px solid #e5e7eb; }
+            .main { padding: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <nav class="sidebar-nav" aria-label="Student portal navigation">
+            <a class="sidebar-item" href="index.html">
+                <span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3l8.5 7.5"/><path d="M5.5 9.5v10h5v-6h3v6h5v-10"/></svg></span>
+                <span class="sidebar-label">Home</span>
+            </a>
+            <a class="sidebar-item" href="student.html">
+                <span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 8.5 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6 10.5v5c2.8 2.2 8.2 2.2 11 0v-5"/><path d="M21.5 8.5v6"/></svg></span>
+                <span class="sidebar-label">Classes</span>
+            </a>
+            <a class="sidebar-item active" href="attendance.html" aria-current="page">
+                <span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3.5 20v-2.2c0-3 2.2-5.3 5.5-5.3s5.5 2.3 5.5 5.3V20"/><path d="M16 10.5c2.2 0 4-1.5 4-3.5s-1.8-3.5-4-3.5"/><path d="M16.5 13c2.5.4 4 2.3 4 4.7V20"/></svg></span>
+                <span class="sidebar-label">Attendance</span>
+            </a>
+            <a class="sidebar-item" href="#">
+                <span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 19 5v5.5c0 4.7-2.8 8.2-7 10.5-4.2-2.3-7-5.8-7-10.5V5l7-2.5Z"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></span>
+                <span class="sidebar-label">Discipline</span>
+            </a>
+            <a class="sidebar-item" href="#">
+                <span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7-4.2-7-9.2c0-2.2 1.6-4 3.8-4 1.4 0 2.7.8 3.2 2 .5-1.2 1.8-2 3.2-2 2.2 0 3.8 1.8 3.8 4 0 5-7 9.2-7 9.2Z"/><path d="M8.5 12.5h2l1-2 1.5 4 1-2h2"/></svg></span>
+                <span class="sidebar-label">Student Services</span>
+            </a>
+            <a class="sidebar-item" href="#" aria-expanded="false">
+                <span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5c3-1 6-.7 8.5 1v13c-2.5-1.7-5.5-2-8.5-1v-13Z"/><path d="M20.5 5.5c-3-1 6-.7 8.5 1v13c2.5-1.7 5.5-2 8.5-1v-13Z"/></svg></span>
+                <span class="sidebar-label">Academics</span>
+                <span class="sidebar-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span>
+            </a>
+            <a class="sidebar-item" href="#">
+                <span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></span>
+                <span class="sidebar-label">All school tools</span>
+            </a>
+        </nav>
+    </aside>
+    <div class="main">
+        <h1>Attendance</h1>
+        <div class="subtitle">Watertown Public Schools — Current Records</div>
+
+        <h2>Current Records</h2>
+        <div class="attendance-types">
+            <button class="attendance-btn">Absent</button>
+            <button class="attendance-btn">Tardy</button>
+            <button class="attendance-btn">Early Dismissal</button>
+            <button class="attendance-btn">Other</button>
+        </div>
+        <div id="attendance-empty" class="empty">No attendance events to show.</div>
+    </div>
+
+    <script>
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.onkeydown = e => {
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','C','J'].includes(e.key)) || (e.ctrlKey && e.key === 'u')) { e.preventDefault(); return false; }
+        };
+    </script>
+</body>
+</html>
