@@ -52,7 +52,7 @@
                 <span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 8.5 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6 10.5v5c2.8 2.2 8.2 2.2 11 0v-5"/><path d="M21.5 8.5v6"/></svg></span>
                 <span class="sidebar-label">Classes</span>
             </button>
-            <button class="sidebar-item" type="button" onclick="toggleAttendance()">
+            <button class="sidebar-item" type="button" onclick="toggleAttendance(event)">
                 <span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3.5 20v-2.2c0-3 2.2-5.3 5.5-5.3s5.5 2.3 5.5 5.3V20"/><path d="M16 10.5c2.2 0 4-1.5 4-3.5s-1.8-3.5-4-3.5"/><path d="M16.5 13c2.5.4 4 2.3 4 4.7V20"/></svg></span>
                 <span class="sidebar-label">Attendance</span>
             </button>
@@ -117,16 +117,22 @@
             const header = document.getElementById('attendance-header');
             const classesSection = document.getElementById('classes');
             const classesHeader = document.getElementById('classes-header');
+            const classesBtn = document.querySelector('.sidebar-item.active');
+            const attBtn = event.currentTarget;
             if (section.style.display === 'none') {
                 section.style.display = 'block';
                 header.style.display = 'block';
                 classesSection.style.display = 'none';
                 classesHeader.style.display = 'none';
+                classesBtn.classList.remove('active');
+                attBtn.classList.add('active');
             } else {
                 section.style.display = 'none';
                 header.style.display = 'none';
                 classesSection.style.display = 'grid';
                 classesHeader.style.display = 'block';
+                attBtn.classList.remove('active');
+                classesBtn.classList.add('active');
             }
         }
 
