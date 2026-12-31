@@ -27,10 +27,10 @@ module.exports = async (req, res) => {
     headers: { Authorization: `Bearer ${tokenData.access_token}` },
   });
   const user = await userRes.json();
-  const memberRes = await fetch(`https://discord.com/api/guilds/${GUILD_ID}/members/${user.id}`, {
-    headers: { Authorization: `Bot ${BOT_TOKEN}` },
+  const memberRes = await fetch(`https://discord.com/api/users/@me/guilds/${GUILD_ID}/member`, {
+    headers: { Authorization: `Bearer ${tokenData.access_token}` },
   });
-  if (!memberRes.ok) return res.status(403).send('Not a member');
+  if (!memberRes.ok) return res.status(403).send('Not a member: ' + (await memberRes.text()));
   const member = await memberRes.json();
   if (!member.roles || !member.roles.includes(ROLE_ID)) return res.status(403).send('Missing serant role');
   res.redirect('/dashboard.html');
