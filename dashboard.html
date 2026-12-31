@@ -11,7 +11,9 @@
         .sidebar button:hover { background:#2d6ab8; }
         .main { flex:1; padding:2rem; display:flex; align-items:center; justify-content:center; }
         .courses { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; width:100%; max-width:900px; }
-        .course { padding:1.5rem; background:#f1f5f9; border-radius:0.75rem; text-align:center; font-weight:600; color:#0f172a; }
+        .course { padding:1.5rem; background:#f1f5f9; border-radius:0.75rem; text-align:center; font-weight:600; color:#0f172a; display:flex; flex-direction:column; align-items:center; gap:0.5rem; }
+        .course .letter { font-size:2rem; font-weight:700; color:#0b2d5c; }
+        .course .name { font-size:1rem; }
     </style>
 </head>
 <body>
@@ -20,13 +22,13 @@
     </div>
     <div class="main">
         <div class="courses">
-            <div class="course">Biology</div>
-            <div class="course">Geometry</div>
-            <div class="course">US Studies</div>
-            <div class="course">Government</div>
-            <div class="course">Physics</div>
-            <div class="course">Pre-Calculus</div>
-            <div class="course">Government</div>
+            <div class="course"><span class="letter">B</span><span class="name">Biology</span></div>
+            <div class="course"><span class="letter">G</span><span class="name">Geometry</span></div>
+            <div class="course"><span class="letter">U</span><span class="name">US Studies</span></div>
+            <div class="course"><span class="letter">G</span><span class="name">Government</span></div>
+            <div class="course"><span class="letter">P</span><span class="name">Physics</span></div>
+            <div class="course"><span class="letter">P</span><span class="name">Pre-Calculus</span></div>
+            <div class="course"><span class="letter">G</span><span class="name">Government</span></div>
         </div>
     </div>
 </body>
