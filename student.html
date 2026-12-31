@@ -115,12 +115,18 @@
         function toggleAttendance() {
             const section = document.getElementById('attendance-section');
             const header = document.getElementById('attendance-header');
+            const classesSection = document.getElementById('classes');
+            const classesHeader = document.querySelector('h2:first-of-type');
             if (section.style.display === 'none') {
                 section.style.display = 'block';
                 header.style.display = 'block';
+                classesSection.style.display = 'none';
+                classesHeader.style.display = 'none';
             } else {
                 section.style.display = 'none';
                 header.style.display = 'none';
+                classesSection.style.display = 'grid';
+                classesHeader.style.display = 'block';
             }
         }
 
