@@ -26,6 +26,7 @@
         .course { background: #fff; border: 1px solid #d9dde3; border-radius: 0.6rem; padding: 1.25rem; box-shadow: 0 1px 3px rgba(15,23,42,0.1); }
         .course .letter { font-size: 2rem; font-weight: 800; color: #fff; width: 48px; height: 48px; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem; }
         .course .name { font-weight: 700; font-size: 1rem; color: #0f172a; }
+        .course .period { color: #64748b; font-size: 0.85rem; margin-top: 0.25rem; }
         .course .cap { color: #ef4444; font-weight: 700; margin-top: 0.5rem; font-size: 0.85rem; }
         .empty { color: #94a3b8; text-align: center; padding: 3rem; }
         @media (max-width: 700px) {
@@ -82,48 +83,33 @@
     </div>
 
     <script>
-        const GRADE_CLASSES = {
-            '1':  [{name:'Math 1', letter:'M', cap:'Graduation Cap'}, {name:'Reading 1', letter:'R', cap:'Graduation Cap'}, {name:'Science 1', letter:'S', cap:'Graduation Cap'}, {name:'Art 1', letter:'A', cap:'Graduation Cap'}],
-            '2':  [{name:'Math 2', letter:'M', cap:'Graduation Cap'}, {name:'Reading 2', letter:'R', cap:'Graduation Cap'}, {name:'Science 2', letter:'S', cap:'Graduation Cap'}, {name:'Art 2', letter:'A', cap:'Graduation Cap'}],
-            '3':  [{name:'Math 3', letter:'M', cap:'Graduation Cap'}, {name:'Reading 3', letter:'R', cap:'Graduation Cap'}, {name:'Science 3', letter:'S', cap:'Graduation Cap'}, {name:'Art 3', letter:'A', cap:'Graduation Cap'}],
-            '4':  [{name:'Math 4', letter:'M', cap:'Graduation Cap'}, {name:'Reading 4', letter:'R', cap:'Graduation Cap'}, {name:'Science 4', letter:'S', cap:'Graduation Cap'}, {name:'Art 4', letter:'A', cap:'Graduation Cap'}],
-            '5':  [{name:'Math 5', letter:'M', cap:'Graduation Cap'}, {name:'Reading 5', letter:'R', cap:'Graduation Cap'}, {name:'Science 5', letter:'S', cap:'Graduation Cap'}, {name:'Art 5', letter:'A', cap:'Graduation Cap'}],
-            '6':  [{name:'Math 6', letter:'M', cap:'Graduation Cap'}, {name:'English 6', letter:'E', cap:'Graduation Cap'}, {name:'Science 6', letter:'S', cap:'Graduation Cap'}, {name:'History 6', letter:'H', cap:'Graduation Cap'}, {name:'PE 6', letter:'P', cap:'Graduation Cap'}],
-            '7':  [{name:'Math 7', letter:'M', cap:'Graduation Cap'}, {name:'English 7', letter:'E', cap:'Graduation Cap'}, {name:'Science 7', letter:'S', cap:'Graduation Cap'}, {name:'History 7', letter:'H', cap:'Graduation Cap'}, {name:'PE 7', letter:'P', cap:'Graduation Cap'}],
-            '8':  [{name:'Math 8', letter:'M', cap:'Graduation Cap'}, {name:'English 8', letter:'E', cap:'Graduation Cap'}, {name:'Science 8', letter:'S', cap:'Graduation Cap'}, {name:'History 8', letter:'H', cap:'Graduation Cap'}, {name:'PE 8', letter:'P', cap:'Graduation Cap'}],
-            '9':  [{name:'English 9', letter:'E', cap:'Graduation Cap'}, {name:'Algebra I', letter:'A', cap:'Graduation Cap'}, {name:'Biology', letter:'B', cap:'Graduation Cap'}, {name:'World History', letter:'W', cap:'Graduation Cap'}, {name:'PE 9', letter:'P', cap:'Graduation Cap'}],
-            '10': [{name:'English 10', letter:'E', cap:'Graduation Cap'}, {name:'Geometry', letter:'G', cap:'Graduation Cap'}, {name:'Chemistry', letter:'C', cap:'Graduation Cap'}, {name:'US Studies', letter:'U', cap:'Graduation Cap'}, {name:'PE 10', letter:'P', cap:'Graduation Cap'}],
-            '11': [{name:'English 11', letter:'E', cap:'Graduation Cap'}, {name:'Algebra II', letter:'A', cap:'Graduation Cap'}, {name:'Physics', letter:'P', cap:'Graduation Cap'}, {name:'World History', letter:'W', cap:'Graduation Cap'}, {name:'PE 11', letter:'P', cap:'Graduation Cap'}],
-            '12': [{name:'English 12', letter:'E', cap:'Graduation Cap'}, {name:'Pre-Calculus', letter:'P', cap:'Graduation Cap'}, {name:'Government', letter:'G', cap:'Graduation Cap'}, {name:'Economics', letter:'E', cap:'Graduation Cap'}, {name:'PE 12', letter:'P', cap:'Graduation Cap'}],
-        };
+        const CLASSES = [
+            {name:'Math', letter:'M', period:'Period 1', cap:'Graduation Cap'},
+            {name:'English', letter:'E', period:'Period 2', cap:'Graduation Cap'},
+            {name:'Science', letter:'S', period:'Period 3', cap:'Graduation Cap'},
+            {name:'History', letter:'H', period:'Period 4', cap:'Graduation Cap'},
+            {name:'PE', letter:'P', period:'Period 5', cap:'Graduation Cap'},
+            {name:'Art', letter:'A', period:'Period 6', cap:'Graduation Cap'},
+            {name:'Music', letter:'U', period:'Period 7', cap:'Graduation Cap'},
+            {name:'Spanish', letter:'S', period:'Period 8', cap:'Graduation Cap'},
+        ];
 
-        const COLORS = ['#2f8a57','#2767c7','#c65520','#267b9d','#4a78d0','#2f7f78','#2d65c4','#1f6f95','#7b36bd'];
+        const COLORS = ['#2f8a57','#2767c7','#c65520','#267b9d','#4a78d0','#2f7f78','#2d65c4','#1f6f95'];
 
-        const saved = localStorage.getItem('wps_student_grade');
-        if (saved) {
-            document.getElementById('grade').value = saved;
-            renderClasses(saved);
-        }
+        renderClasses();
 
-        function saveGrade() {
-            const grade = document.getElementById('grade').value;
-            if (!grade) { alert('Please select a grade.'); return; }
-            localStorage.setItem('wps_student_grade', grade);
-            renderClasses(grade);
-        }
-
-        function renderClasses(grade) {
-            const classes = GRADE_CLASSES[grade] || [];
+        function renderClasses() {
             const container = document.getElementById('classes');
             const empty = document.getElementById('empty');
-            if (classes.length === 0) { container.innerHTML = ''; empty.style.display = 'block'; return; }
+            if (CLASSES.length === 0) { container.innerHTML = ''; empty.style.display = 'block'; return; }
             empty.style.display = 'none';
-            container.innerHTML = classes.map((c, i) => {
+            container.innerHTML = CLASSES.map((c, i) => {
                 const color = COLORS[i % COLORS.length];
                 return `
                     <div class="course">
                         <div class="letter" style="background:${color}">${c.letter}</div>
                         <div class="name">${c.name}</div>
+                        <div class="period">${c.period}</div>
                         <div class="cap">🎓 ${c.cap}</div>
                     </div>
                 `;
