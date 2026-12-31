@@ -112,19 +112,7 @@
 
         renderClasses();
 
-        function toggleClasses(btn) {
-            const section = document.getElementById('attendance-section');
-            const header = document.getElementById('attendance-header');
-            const classesSection = document.getElementById('classes');
-            const classesHeader = document.getElementById('classes-header');
-            const attBtn = document.querySelector('.sidebar-item.active');
-            section.style.display = 'none';
-            header.style.display = 'none';
-            classesSection.style.display = 'grid';
-            classesHeader.style.display = 'block';
-            attBtn.classList.remove('active');
-            btn.classList.add('active');
-        }
+        function toggleAttendance(btn) {
             const section = document.getElementById('attendance-section');
             const header = document.getElementById('attendance-header');
             const classesSection = document.getElementById('classes');
@@ -145,6 +133,20 @@
                 btn.classList.remove('active');
                 classesBtn.classList.add('active');
             }
+        }
+
+        function toggleClasses(btn) {
+            const section = document.getElementById('attendance-section');
+            const header = document.getElementById('attendance-header');
+            const classesSection = document.getElementById('classes');
+            const classesHeader = document.getElementById('classes-header');
+            const attBtn = document.querySelector('.sidebar-item.active');
+            section.style.display = 'none';
+            header.style.display = 'none';
+            classesSection.style.display = 'grid';
+            classesHeader.style.display = 'block';
+            attBtn.classList.remove('active');
+            btn.classList.add('active');
         }
 
         function renderClasses() {
