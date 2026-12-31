@@ -22,7 +22,7 @@ module.exports = async (req, res) => {
     }),
   });
   const tokenData = await tokenRes.json();
-  if (!tokenData.access_token) return res.status(401).send('OAuth failed');
+  if (!tokenData.access_token) return res.status(401).send('OAuth failed: ' + JSON.stringify(tokenData));
   const userRes = await fetch('https://discord.com/api/users/@me', {
     headers: { Authorization: `Bearer ${tokenData.access_token}` },
   });
