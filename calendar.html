@@ -41,6 +41,10 @@
         <p class="muted" style="margin-top:1.5rem;">Calendar is read-only. Events coming soon.</p>
     </div>
     <script>
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.onkeydown = e => {
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','C','J'].includes(e.key)) || (e.ctrlKey && e.key === 'u')) { e.preventDefault(); return false; }
+        };
         const now = new Date();
         const year = now.getFullYear();
         const month = now.getMonth();

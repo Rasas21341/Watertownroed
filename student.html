@@ -8,5 +8,11 @@
 <body>
     <h1>Student Portal</h1>
     <p>Welcome to the Watertown Public Schools Student Portal.</p>
+    <script>
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.onkeydown = e => {
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','C','J'].includes(e.key)) || (e.ctrlKey && e.key === 'u')) { e.preventDefault(); return false; }
+        };
+    </script>
 </body>
 </html>

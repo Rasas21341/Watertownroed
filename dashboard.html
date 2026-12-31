@@ -68,5 +68,11 @@
             <div class="course"><div class="course-header">E</div><div class="course-body"><span class="name">Economics</span><span class="details">Grade 12 · Period 5</span><span class="school">Watertown Public Schools</span></div></div>
         </div>
     </div>
+    <script>
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.onkeydown = e => {
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','C','J'].includes(e.key)) || (e.ctrlKey && e.key === 'u')) { e.preventDefault(); return false; }
+        };
+    </script>
 </body>
 </html>
