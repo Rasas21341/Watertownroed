@@ -48,7 +48,7 @@
                 <span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3l8.5 7.5"/><path d="M5.5 9.5v10h5v-6h3v6h5v-10"/></svg></span>
                 <span class="sidebar-label">Home</span>
             </a>
-            <button class="sidebar-item active" type="button" aria-current="page">
+            <button class="sidebar-item active" type="button" aria-current="page" onclick="toggleClasses(this)">
                 <span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 8.5 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6 10.5v5c2.8 2.2 8.2 2.2 11 0v-5"/><path d="M21.5 8.5v6"/></svg></span>
                 <span class="sidebar-label">Classes</span>
             </button>
@@ -112,7 +112,19 @@
 
         renderClasses();
 
-        function toggleAttendance(btn) {
+        function toggleClasses(btn) {
+            const section = document.getElementById('attendance-section');
+            const header = document.getElementById('attendance-header');
+            const classesSection = document.getElementById('classes');
+            const classesHeader = document.getElementById('classes-header');
+            const attBtn = document.querySelector('.sidebar-item.active');
+            section.style.display = 'none';
+            header.style.display = 'none';
+            classesSection.style.display = 'grid';
+            classesHeader.style.display = 'block';
+            attBtn.classList.remove('active');
+            btn.classList.add('active');
+        }
             const section = document.getElementById('attendance-section');
             const header = document.getElementById('attendance-header');
             const classesSection = document.getElementById('classes');
