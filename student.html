@@ -79,7 +79,7 @@
         <h1>Student Portal</h1>
         <div class="subtitle">Watertown Public Schools — My Classes</div>
 
-        <h2>My Classes</h2>
+        <h2 id="classes-header">My Classes</h2>
         <div id="classes" class="courses"></div>
 
         <div id="empty" class="empty" style="display:none;">No classes assigned yet.</div>
@@ -116,7 +116,7 @@
             const section = document.getElementById('attendance-section');
             const header = document.getElementById('attendance-header');
             const classesSection = document.getElementById('classes');
-            const classesHeader = document.querySelector('h2:first-of-type');
+            const classesHeader = document.getElementById('classes-header');
             if (section.style.display === 'none') {
                 section.style.display = 'block';
                 header.style.display = 'block';
