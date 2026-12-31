@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Calendar - Watertown Public Schools</title>
+    <style>
+        body { margin:0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background:#ffffff; color:#0f172a; }
+        header { position: fixed; top: 0; left: 0; width: 100%; height: 2.25rem; background: #0b2d5c; z-index: 50; }
+        .back { position: fixed; top: 0; left: 1rem; z-index: 60; }
+        .back a { color:#fff; text-decoration:none; font-size:0.875rem; font-weight:500; }
+        .container { margin-top: 4rem; padding: 2rem; max-width: 900px; margin-left: auto; margin-right: auto; }
+        h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .closed { display:inline-flex; align-items:center; gap:0.5rem; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; padding:0.5rem 1rem; border-radius:9999px; font-weight:700; margin-bottom: 2rem; width:fit-content; }
+        .closed::before { content:""; width:0.75rem; height:0.75rem; background:#b91c1c; border-radius:50%; }
+        table { width:100%; border-collapse: collapse; font-size: 1rem; }
+        th, td { text-align:center; padding:1rem; border:1px solid #e2e8f0; }
+        th { background:#f8fafc; font-weight:600; color:#475569; }
+        td { height:90px; background:#fff; }
+        .today { background:#fef3c7; font-weight:700; color:#92400e; }
+        .closed-day { background:#fee2e2; color:#991b1b; font-weight:700; }
+        .muted { color:#94a3b8; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <div class="back"><a href="index.html">Back</a></div>
+    <div class="container">
+        <h1>School Calendar</h1>
+        <div class="closed">Watertown Public Schools — Closed Today</div>
+        <table>
+            <thead><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead>
+            <tbody id="cal-body"></tbody>
+        </table>
+        <p class="muted" style="margin-top:1.5rem;">Calendar is read-only. Events coming soon.</p>
+    </div>
+    <script>
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const today = now.getDate();
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const prevDays = new Date(year, month, 0).getDate();
+        const body = document.getElementById('cal-body');
+        let html = '';
+        let day = 1;
+        for (let r = 0; r < 6; r++) {
+            html += '<tr>';
+            for (let c = 0; c < 7; c++) {
+                let d = '', cls = '';
+                if (r === 0 && c < firstDay) { d = prevDays - firstDay + c + 1; cls = 'muted'; }
+                else if (day > daysInMonth) { d = day - daysInMonth; day++; cls = 'muted'; }
+                else { d = day; day++; if (d === today) cls += ' today closed-day'; }
+                html += `<td class="${cls}">${d}</td>`;
+            }
+            html += '</tr>';
+        }
+        body.innerHTML = html;
+    </script>
+</body>
+</html>
