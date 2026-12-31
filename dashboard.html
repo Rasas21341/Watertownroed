@@ -4,9 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teacher Dashboard</title>
+    <style>
+        body { margin:0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display:flex; min-height:100vh; }
+        .sidebar { width:220px; background:#0b2d5c; color:#fff; padding:1rem; }
+        .sidebar button { width:100%; padding:0.75rem; margin-bottom:0.5rem; background:#1e4a8a; color:#fff; border:none; border-radius:0.5rem; cursor:pointer; font-size:1rem; }
+        .sidebar button:hover { background:#2d6ab8; }
+        .main { flex:1; padding:2rem; display:flex; align-items:center; justify-content:center; }
+        .courses { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; width:100%; max-width:900px; }
+        .course { padding:1.5rem; background:#f1f5f9; border-radius:0.75rem; text-align:center; font-weight:600; color:#0f172a; }
+    </style>
 </head>
 <body>
-    <h1>Teacher Dashboard</h1>
-    <p>Access requires the serant role (1581395315746013233) in server 1581395314848432170.</p>
+    <div class="sidebar">
+        <button>Courses</button>
+    </div>
+    <div class="main">
+        <div class="courses">
+            <div class="course">Biology</div>
+            <div class="course">Geometry</div>
+            <div class="course">US Studies</div>
+            <div class="course">Government</div>
+            <div class="course">Physics</div>
+            <div class="course">Pre-Calculus</div>
+            <div class="course">Government</div>
+        </div>
+    </div>
 </body>
 </html>
