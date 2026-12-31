@@ -82,6 +82,17 @@
         <div id="classes" class="courses"></div>
 
         <div id="empty" class="empty" style="display:none;">No classes assigned yet.</div>
+
+        <h2 id="attendance-header" style="display:none;">Current Records</h2>
+        <div id="attendance-section" style="display:none;">
+            <div class="attendance-types">
+                <button class="attendance-btn">Absent</button>
+                <button class="attendance-btn">Tardy</button>
+                <button class="attendance-btn">Early Dismissal</button>
+                <button class="attendance-btn">Other</button>
+            </div>
+            <div id="attendance-empty" class="empty">No attendance events to show.</div>
+        </div>
     </div>
 
     <script>
@@ -99,6 +110,18 @@
         const COLORS = ['#2f8a57','#2767c7','#c65520','#267b9d','#4a78d0','#2f7f78','#2d65c4','#1f6f95'];
 
         renderClasses();
+
+        function toggleAttendance() {
+            const section = document.getElementById('attendance-section');
+            const header = document.getElementById('attendance-header');
+            if (section.style.display === 'none') {
+                section.style.display = 'block';
+                header.style.display = 'block';
+            } else {
+                section.style.display = 'none';
+                header.style.display = 'none';
+            }
+        }
 
         function renderClasses() {
             const container = document.getElementById('classes');
