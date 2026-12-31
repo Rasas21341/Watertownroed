@@ -28,6 +28,9 @@
         .course .name { font-weight: 700; font-size: 1rem; color: #0f172a; margin-top: 0.5rem; }
         .course .period { color: #64748b; font-size: 0.85rem; margin-top: 0.25rem; }
         .empty { color: #94a3b8; text-align: center; padding: 3rem; }
+        .attendance-types { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .attendance-btn { padding: 0.5rem 1rem; border: 1px solid #d9dde3; border-radius: 0.5rem; background: #fff; color: #0f172a; font-size: 0.9rem; cursor: pointer; }
+        .attendance-btn:hover { background: #f7f9fb; border-color: #0b2d5c; }
         @media (max-width: 700px) {
             body { display: block; }
             .sidebar { width: 100%; height: auto; position: static; border-right: 0; border-bottom: 1px solid #e3e6ea; }
@@ -48,10 +51,10 @@
                 <span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 8.5 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6 10.5v5c2.8 2.2 8.2 2.2 11 0v-5"/><path d="M21.5 8.5v6"/></svg></span>
                 <span class="sidebar-label">Classes</span>
             </button>
-            <a class="sidebar-item" href="attendance.html">
+            <button class="sidebar-item" type="button" onclick="toggleAttendance()">
                 <span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3.5 20v-2.2c0-3 2.2-5.3 5.5-5.3s5.5 2.3 5.5 5.3V20"/><path d="M16 10.5c2.2 0 4-1.5 4-3.5s-1.8-3.5-4-3.5"/><path d="M16.5 13c2.5.4 4 2.3 4 4.7V20"/></svg></span>
                 <span class="sidebar-label">Attendance</span>
-            </a>
+            </button>
             <button class="sidebar-item" type="button">
                 <span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 19 5v5.5c0 4.7-2.8 8.2-7 10.5-4.2-2.3-7-5.8-7-10.5V5l7-2.5Z"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></span>
                 <span class="sidebar-label">Discipline</span>
