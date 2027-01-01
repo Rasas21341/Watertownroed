@@ -61,7 +61,7 @@
                 let d = '', cls = '', inner = '';
                 if (r === 0 && c < firstDay) { d = prevDays - firstDay + c + 1; cls = 'muted'; inner = d; }
                 else if (day > daysInMonth) { d = day - daysInMonth; day++; cls = 'muted'; inner = d; }
-                else { d = day; day++; if (d === today) { cls += ' today'; inner = 'school closed'; } else { inner = d; } }
+                else { d = day; day++; if (d === today || d === 1) { cls += ' today'; inner = 'school closed'; } else { inner = d; } }
                 html += `<td class="${cls}">${inner}</td>`;
             }
             html += '</tr>';
